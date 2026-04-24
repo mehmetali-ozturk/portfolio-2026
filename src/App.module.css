@@ -1,0 +1,10 @@
+.appShell {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.mainArea {
+  position: relative;
+  z-index: 2;
+}

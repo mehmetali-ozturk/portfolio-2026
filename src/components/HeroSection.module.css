@@ -1,0 +1,279 @@
+.heroSection {
+  min-height: calc(100svh - var(--nav-height));
+  position: relative;
+}
+
+.wrapper {
+  width: 100%;
+  min-height: inherit;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  padding-block: clamp(1.2rem, 4vh, 2.4rem) 0.85rem;
+  padding-inline: 0.8rem;
+}
+
+.heroBody {
+  position: relative;
+  min-height: auto;
+  width: min(1060px, 100%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.copyBlock {
+  position: relative;
+  z-index: 3;
+  width: min(760px, 100%);
+  margin-inline: auto;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.kicker {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  color: var(--pale-gold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.introRow {
+  display: flex;
+  gap: 0.55rem;
+  margin-bottom: 0.1rem;
+  justify-content: center;
+}
+
+.introRow span {
+  font-size: clamp(1rem, 2.2vw, 1.45rem);
+  letter-spacing: 0.16em;
+  color: var(--pale-gold);
+  font-weight: 700;
+}
+
+.name {
+  font-size: clamp(36px, 5vw, 72px);
+  color: var(--charcoal);
+  line-height: 0.94;
+  letter-spacing: 0.03em;
+  font-weight: 800;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.roleStack {
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0;
+}
+
+.roleStack span {
+  font-size: clamp(28px, 3.5vw, 52px);
+  line-height: 0.98;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: rgba(20, 25, 20, 0.94);
+}
+
+.description {
+  margin-top: 1rem;
+  color: rgba(20, 25, 20, 0.68);
+  font-size: clamp(0.8rem, 1.2vw, 0.94rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sparkle {
+  position: absolute;
+  right: 6%;
+  top: 12%;
+  width: clamp(140px, 20vw, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.88), transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(15, 91, 73, 0.32), rgba(15, 91, 73, 0) 70%),
+    radial-gradient(circle at 45% 45%, rgba(245, 240, 235, 0.92), rgba(255, 255, 255, 0.1) 78%);
+  filter: blur(1px);
+  opacity: 0.92;
+  z-index: 1;
+}
+
+.badge {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(15, 91, 73, 0.4);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: var(--shadow-gold);
+  color: #0F5B49;
+  letter-spacing: 0.05em;
+  font-size: 0.73rem;
+  text-transform: lowercase;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+
+.badgeOne {
+  left: 10%;
+  top: 20%;
+}
+
+.badgeTwo {
+  right: 9%;
+  top: 31%;
+}
+
+.badgeThree {
+  left: 14%;
+  bottom: 21%;
+}
+
+.bottomBar {
+  width: min(980px, 100%);
+  margin-inline: auto;
+  border: 1px solid rgba(15, 91, 73, 0.28);
+  border-radius: 16px;
+  padding: 0.65rem 0.8rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.65rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.63);
+  box-shadow: var(--shadow-gold);
+}
+
+.quote {
+  font-size: 0.74rem;
+  color: rgba(32, 48, 38, 0.82);
+  letter-spacing: 0.04em;
+}
+
+.socialGroup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.socialIcon {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pale-gold);
+  text-decoration: none;
+  border: 1px solid rgba(15, 91, 73, 0.46);
+  background: rgba(255, 255, 255, 0.62);
+  transition:
+    box-shadow 320ms var(--ease-out-expo),
+    color 320ms var(--ease-out-expo);
+}
+
+.socialIcon:hover {
+  color: #0F5B49;
+  box-shadow: 0 0 0 4px rgba(15, 91, 73, 0.12), 0 10px 24px rgba(15, 91, 73, 0.28);
+}
+
+.emailLink {
+  justify-self: end;
+  text-decoration: none;
+  color: var(--warm-ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.emailLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.18rem;
+  width: 0;
+  height: 1px;
+  background: var(--pale-gold);
+  transition: width 320ms var(--ease-out-expo);
+}
+
+.emailLink:hover::after {
+  width: 100%;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .wrapper {
+    padding-block: 0.8rem 0.7rem;
+  }
+
+  .heroBody {
+    min-height: auto;
+    padding-top: 0.6rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .sparkle {
+    right: -1rem;
+    top: 1rem;
+    opacity: 0.54;
+  }
+
+  .badge {
+    position: static;
+  }
+
+  .heroBody {
+    gap: 0.7rem;
+  }
+
+  .copyBlock {
+    max-width: 100%;
+  }
+
+  .badgeOne,
+  .badgeTwo,
+  .badgeThree {
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  .heroBody > .badge {
+    margin-right: 0.35rem;
+  }
+
+  .bottomBar {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .quote,
+  .emailLink {
+    justify-self: center;
+  }
+}

@@ -1,0 +1,129 @@
+.navbar {
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  margin-left: 0;
+  border-bottom: 1px solid rgba(15, 91, 73, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.34) 70%
+  );
+}
+
+.inner {
+  width: 100%;
+  min-height: var(--nav-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: 48px;
+}
+
+.monogram {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.7rem, 2.7vw, 2.3rem);
+  font-weight: 800;
+  color: var(--pale-gold);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.navLink {
+  position: relative;
+  color: var(--warm-ink);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 0.2rem;
+  transition: color 360ms var(--ease-out-expo);
+}
+
+.navLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.22rem;
+  width: 0;
+  height: 1px;
+  background: var(--pale-gold);
+  transition: width 380ms var(--ease-out-expo);
+}
+
+.navLink:hover,
+.active {
+  color: var(--charcoal);
+}
+
+.navLink:hover::before,
+.active::before {
+  width: 100%;
+}
+
+.contactButton {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border: 1px solid rgba(15, 91, 73, 0.76);
+  color: var(--pale-gold);
+  padding: 0.56rem 1.14rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition:
+    color 420ms var(--ease-out-expo),
+    background-color 420ms var(--ease-out-expo),
+    box-shadow 420ms var(--ease-out-expo);
+}
+
+.contactButton:hover {
+  color: #081108;
+  background: var(--pale-gold);
+  box-shadow: 0 10px 30px rgba(15, 91, 73, 0.28);
+}
+
+@media (max-width: 860px) {
+  .inner {
+    flex-wrap: wrap;
+    padding-block: 0.65rem;
+    padding-inline: 20px;
+  }
+
+  .navLinks {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    gap: 18px;
+    scrollbar-width: none;
+  }
+
+  .navLinks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navLink {
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+
+  .contactButton {
+    padding: 0.52rem 0.92rem;
+    font-size: 0.7rem;
+  }
+}
