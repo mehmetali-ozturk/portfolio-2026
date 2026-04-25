@@ -3,6 +3,27 @@
   padding-block: clamp(3.2rem, 8vh, 5rem);
 }
 
+/* Hüzme ışıkları — hero ile about arasındaki görsel geçiş */
+.aboutSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 360px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 40% 60% at 20% 0%, rgba(15, 91, 73, 0.18) 0%, transparent 100%),
+    radial-gradient(ellipse 35% 55% at 40% 0%, rgba(15, 91, 73, 0.12) 0%, transparent 100%),
+    radial-gradient(ellipse 30% 50% at 55% 0%, rgba(15, 91, 73, 0.10) 0%, transparent 100%),
+    radial-gradient(ellipse 38% 58% at 72% 0%, rgba(15, 91, 73, 0.13) 0%, transparent 100%),
+    radial-gradient(ellipse 32% 52% at 88% 0%, rgba(15, 91, 73, 0.09) 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+
 .layout {
   position: relative;
   display: grid;

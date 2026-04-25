@@ -41,7 +41,7 @@ function Navbar() {
         <a
           ref={contactRef}
           className={styles.contactButton}
-          href="mailto:mehmetali@portfolio.dev"
+          href="mailto:mehmetali.ozturk@hotmail.com"
         >
           Contact Me
         </a>

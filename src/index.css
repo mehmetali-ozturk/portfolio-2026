@@ -43,7 +43,7 @@ body {
     radial-gradient(circle at 11% 20%, rgba(15, 91, 73, 0.12), transparent 38%),
     radial-gradient(circle at 88% 14%, rgba(212, 212, 216, 0.22), transparent 42%),
     linear-gradient(160deg, var(--pure-white), var(--soft-cream));
-  cursor: none;
+  cursor: auto;
 }
 
 body::before {
@@ -53,20 +53,18 @@ body::before {
   pointer-events: none;
   background-image:
     linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, rgba(15, 91, 73, 0.06) 100%),
-    repeating-linear-gradient(
-      0deg,
+    repeating-linear-gradient(0deg,
       rgba(255, 255, 255, 0.24) 0,
       rgba(255, 255, 255, 0.24) 1px,
       rgba(251, 251, 248, 0.11) 1px,
-      rgba(251, 251, 248, 0.11) 3px
-    );
+      rgba(251, 251, 248, 0.11) 3px);
   opacity: 0.48;
   z-index: 0;
 }
 
 a,
 button {
-  cursor: none;
+  cursor: pointer;
 }
 
 img {
@@ -127,12 +125,7 @@ h6 {
     --nav-height: 108px;
   }
 
-  body {
-    cursor: auto;
-  }
 
-  a,
-  button {
-    cursor: pointer;
-  }
+
+
 }

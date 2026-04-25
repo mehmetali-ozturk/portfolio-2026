@@ -1,3 +1,11 @@
+export interface ProjectDetail {
+  description: string
+  features: { category: string; items: string[] }[]
+  techStack: { layer: string; tech: string }[]
+  liveUrl: string
+  githubUrl?: string
+}
+
 export interface FeaturedProject {
   name: string
   summary: string
@@ -5,6 +13,7 @@ export interface FeaturedProject {
   href: string
   visualLabel: string
   visualGradient: string
+  detail?: ProjectDetail
 }
 
 export interface ServiceItem {
@@ -19,99 +28,207 @@ export interface TechItem {
 }
 
 export const aboutHighlights = [
-  'Mehmet Ali, estetik ve performansı dengeleyen deneyimler tasarlayan bir full-stack geliştiricidir.',
-  'Modern web teknolojilerini editorial bir tasarım anlayışıyla birleştirerek markalara karakter kazandırır.',
-  'Her projede sadeliği, erişilebilirliği ve sürdürülebilir mimariyi merkezde tutar.',
+  'Software Engineering student and Frontend Developer with professional experience in website localization and global content integration.',
+  'Proficient in modern web technologies including Next.js, TypeScript, React, and Tailwind CSS.',
+  'Experienced in collaborating with cross-functional teams to deliver high-quality, market-specific web experiences.',
 ]
 
 export const aboutDetail =
-  'Kod, tasarım ve strateji eksenini aynı çatı altında birleştirerek butik ama ölçeklenebilir dijital ürünler geliştiriyorum. Hedefim, kullanıcıda sakin, net ve güven veren bir his bırakmak.'
+  'Currently working as a Freelance Frontend Developer at Hogarth (July 2025 – Present), where I localize and adapt global client websites for international markets. I collaborate with DQA, ISV, and Content teams for localized content integration, and resolve UI/UX bugs, layout shifts, and responsive design issues.'
 
 export const aboutStats = [
-  { label: 'Years Experience', value: '3+' },
-  { label: 'Projects Delivered', value: '20+' },
-  { label: 'Design Systems', value: '12+' },
+  { label: 'Years Experience', value: '2+' },
+  { label: 'Projects Delivered', value: '10+' },
+  { label: 'Technologies', value: '14+' },
 ]
 
 export const services: ServiceItem[] = [
   {
     title: 'UI/UX Design',
     description:
-      'Marka kimliğiyle uyumlu, rafine ve kullanıcı odaklı arayüz sistemleri tasarlıyorum.',
+      'Crafting clean, user-centered interfaces with modern design principles and attention to detail.',
     icon: 'ui',
   },
   {
     title: 'Full-Stack Development',
     description:
-      'React, TypeScript ve Node.js odaklı, performanslı ve ölçeklenebilir web ürünleri geliştiriyorum.',
+      'Building performant web applications with Next.js, TypeScript, React and Node.js.',
     icon: 'fullstack',
   },
   {
     title: 'Digital Strategy',
     description:
-      'Ürün yol haritasını veri, deneyim ve teknik doğrulukla hizalayan stratejik danışmanlık sunuyorum.',
+      'Localization, market-specific web experiences, and scalable frontend architecture.',
     icon: 'strategy',
   },
 ]
 
 export const featuredProjects: FeaturedProject[] = [
   {
-    name: 'Aurelia Atelier Commerce',
+    name: 'WestlaPD',
     summary:
-      'Luks moda markasi icin angelic estetikte tasarlanmis, hikaye odakli ve donusum optimizasyonlu e-ticaret deneyimi.',
-    tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    href: '#',
-    visualLabel: 'Luxury Commerce Experience',
+      'Roleplay game management system with auth, dashboards & admin panel',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Amazon S3'],
+    href: 'https://westlapd.com',
+    visualLabel: 'Full-Stack Development · 2024',
     visualGradient:
       'linear-gradient(130deg, rgba(16,16,18,0.72), rgba(15, 91, 73,0.55), rgba(245,240,235,0.22))',
+    detail: {
+      description:
+        'Comprehensive police department management system built for FiveM roleplay communities. Supports dual LAPD/LASD themes with role-based access control across 15 modules and 60+ granular permissions.',
+      liveUrl: 'https://westlapd.com',
+      features: [
+        {
+          category: 'Core',
+          items: [
+            'Dual theme support — LAPD & LASD (dark/light mode)',
+            'RBAC with 12 roles, 60+ permissions, 15 modules',
+            'JWT authentication with edge-compatible jose library',
+            'Discord webhook integration & activity logging',
+          ],
+        },
+        {
+          category: 'Modules',
+          items: [
+            'Personnel management with S3 profile photo uploads',
+            'Application system with bot/spam protection',
+            'Field Training Program (FTO assignments, DOR reports)',
+            'Detective case files with Excalidraw whiteboard',
+            'Force & disciplinary reports with review workflows',
+            'Ride-along, CCW licensing, public transparency panel',
+            'HQ feed with likes/comments, announcements',
+          ],
+        },
+      ],
+      techStack: [
+        { layer: 'Framework', tech: 'Next.js 15 (App Router, Turbopack)' },
+        { layer: 'UI', tech: 'React 19 · Tailwind CSS 3.4 · Lucide Icons' },
+        { layer: 'Database', tech: 'Supabase (PostgreSQL)' },
+        { layer: 'Auth', tech: 'JWT (jose) · Argon2 hashing' },
+        { layer: 'Storage', tech: 'Supabase Storage · S3' },
+        { layer: 'Rich Text', tech: 'TipTap · TinyMCE · Excalidraw' },
+        { layer: 'Charts', tech: 'Recharts · Vercel Analytics' },
+      ],
+    },
   },
   {
-    name: 'Halo Travel Companion',
+    name: 'Movier',
     summary:
-      'Gezginler icin rota planlama, AI destekli oneriler ve offline mod sunan premium web uygulamasi.',
-    tags: ['Next.js', 'GraphQL', 'MongoDB', 'Docker'],
-    href: '#',
-    visualLabel: 'Adaptive Travel Platform',
+      'Swipe-based movie discovery app with watchlist and recommendations',
+    tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'TMDB API'],
+    href: 'https://movier-nine.vercel.app',
+    visualLabel: 'Full-Stack Development · 2026',
     visualGradient:
       'linear-gradient(150deg, rgba(19,19,20,0.78), rgba(212,212,216,0.46), rgba(15, 91, 73,0.46))',
+    detail: {
+      description:
+        'Solves "decision fatigue" by letting users quickly discover films through an intuitive swipe interface. Supports both anonymous (local storage) and authenticated (Supabase cloud sync) usage.',
+      liveUrl: 'https://movier-nine.vercel.app',
+      githubUrl: 'https://github.com/mehmetali-ozturk/movier',
+      features: [
+        {
+          category: 'Features',
+          items: [
+            'Swipe UI — right to watchlist, left to skip',
+            'Watchlist panel with batched detail loading',
+            'Movie details modal with trailer support',
+            'Email/password + Google OAuth via Supabase',
+            'Cloud watchlist sync (stores only movie_id)',
+            'Avatar uploads for authenticated users',
+            'Server-side TMDB proxy with short cache',
+          ],
+        },
+      ],
+      techStack: [
+        { layer: 'Framework', tech: 'Next.js 16 (App Router)' },
+        { layer: 'UI', tech: 'React 19 · TypeScript · Tailwind CSS 4' },
+        { layer: 'Animation', tech: 'Framer Motion' },
+        { layer: 'Backend', tech: 'Supabase (Auth, Postgres, Storage)' },
+        { layer: 'API', tech: 'TMDB API' },
+      ],
+    },
   },
 ]
 
 export const allProjects: FeaturedProject[] = [
   ...featuredProjects,
   {
-    name: 'Nimbus Ops Dashboard',
+    name: 'NullSect',
     summary:
-      'Gercek zamanli operasyon verilerini sade bir kompozisyonda birlestiren bulut tabanli yonetim paneli.',
-    tags: ['React', 'Tailwind', 'Python', 'PostgreSQL'],
-    href: '#',
-    visualLabel: 'Realtime Analytics Suite',
+      'FiveM script development platform for gaming community',
+    tags: ['React', 'TypeScript', 'Tailwind CSS'],
+    href: 'https://nullsect.vercel.app',
+    visualLabel: 'Frontend Development · 2025',
     visualGradient:
       'linear-gradient(135deg, rgba(14,14,16,0.74), rgba(130,144,164,0.5), rgba(15, 91, 73,0.34))',
+    detail: {
+      description:
+        'Professional platform for FiveM server owners to browse and purchase scripts. Features a glassmorphism UI, multi-page structure, responsive dark theme, and SEO optimization.',
+      liveUrl: 'https://nullsect.vercel.app',
+      features: [
+        {
+          category: 'Features',
+          items: [
+            'Glassmorphism dark UI with responsive layout',
+            'Multi-page structure with smooth routing',
+            'SEO optimized with semantic HTML',
+            'Product showcase & community pages',
+          ],
+        },
+      ],
+      techStack: [
+        { layer: 'Framework', tech: 'React · TypeScript' },
+        { layer: 'Styling', tech: 'Tailwind CSS' },
+        { layer: 'Deployment', tech: 'Vercel' },
+      ],
+    },
   },
   {
-    name: 'Celestial Studio Site',
+    name: 'Web Portfolio',
     summary:
-      'Ajans vitrini icin editorial tipografi ve etkileyici hareket dili ile kurgulanmis premium deneyim.',
-    tags: ['Framer Motion', 'Figma', 'TypeScript', 'Vite'],
-    href: '#',
-    visualLabel: 'Agency Presence Platform',
+      'Personal portfolio with cinematic, dynamic UI',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    href: 'https://mehmetali.tech',
+    visualLabel: 'Frontend Development · 2026',
     visualGradient:
       'linear-gradient(135deg, rgba(17,17,19,0.72), rgba(15, 91, 73,0.58), rgba(212,212,216,0.4))',
+    detail: {
+      description:
+        'Personal portfolio built with Next.js and TypeScript. Highly stylized, dynamic, and cinematic user interface designed to leave a lasting impression.',
+      liveUrl: 'https://mehmetali.tech',
+      features: [
+        {
+          category: 'Features',
+          items: [
+            'Cinematic hero with animated text and blobs',
+            'Scroll-triggered reveal animations',
+            'Project showcase with expand overlays',
+            'Fully responsive across all breakpoints',
+          ],
+        },
+      ],
+      techStack: [
+        { layer: 'Framework', tech: 'Next.js · TypeScript' },
+        { layer: 'Styling', tech: 'Tailwind CSS' },
+        { layer: 'Deployment', tech: 'Vercel' },
+      ],
+    },
   },
 ]
 
 export const techStack: TechItem[] = [
-  { name: 'React', iconClass: 'devicon-react-original' },
+  { name: 'JavaScript', iconClass: 'devicon-javascript-plain' },
   { name: 'TypeScript', iconClass: 'devicon-typescript-plain' },
-  { name: 'Node.js', iconClass: 'devicon-nodejs-plain' },
-  { name: 'Python', iconClass: 'devicon-python-plain' },
-  { name: 'Figma', iconClass: 'devicon-figma-plain' },
-  { name: 'PostgreSQL', iconClass: 'devicon-postgresql-plain' },
-  { name: 'MongoDB', iconClass: 'devicon-mongodb-plain' },
-  { name: 'Docker', iconClass: 'devicon-docker-plain' },
-  { name: 'Git', iconClass: 'devicon-git-plain' },
-  { name: 'Tailwind', iconClass: 'devicon-tailwindcss-original' },
+  { name: 'HTML', iconClass: 'devicon-html5-plain' },
+  { name: 'CSS', iconClass: 'devicon-css3-plain' },
+  { name: 'Java', iconClass: 'devicon-java-plain' },
+  { name: 'C', iconClass: 'devicon-c-plain' },
+  { name: 'React', iconClass: 'devicon-react-original' },
   { name: 'Next.js', iconClass: 'devicon-nextjs-plain' },
-  { name: 'GraphQL', iconClass: 'devicon-graphql-plain' },
+  { name: 'Node.js', iconClass: 'devicon-nodejs-plain' },
+  { name: 'Tailwind CSS', iconClass: 'devicon-tailwindcss-original' },
+  { name: 'Supabase', iconClass: 'devicon-supabase-plain' },
+  { name: 'Amazon S3', iconClass: 'devicon-amazonwebservices-plain' },
+  { name: 'Git', iconClass: 'devicon-git-plain' },
+  { name: 'GitHub', iconClass: 'devicon-github-plain' },
 ]

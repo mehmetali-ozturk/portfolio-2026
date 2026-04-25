@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { featuredProjects } from '../data/portfolioData'
 import { useInView } from '../hooks/useInView'
@@ -38,14 +39,14 @@ function ProjectsSection() {
               onMouseLeave={() => setActiveProjectName(null)}
               onMouseMove={(event) =>
                 setPointerPosition({
-                  x: event.clientX + 14,
-                  y: event.clientY + 18,
+                  x: event.clientX,
+                  y: event.clientY,
                 })
               }
             >
               <div className={styles.projectLeft}>
                 <h3>{project.name}</h3>
-                <span>2024</span>
+                <span>{project.visualLabel}</span>
               </div>
 
               <div className={styles.projectRight}>
@@ -56,14 +57,19 @@ function ProjectsSection() {
           ))}
         </div>
 
-        {activeProject ? (
-          <div
-            className={styles.hoverBubble}
-            style={{ left: pointerPosition.x, top: pointerPosition.y }}
-          >
-            {activeProject.summary}
-          </div>
-        ) : null}
+        {activeProject
+          ? createPortal(
+            <div
+              className={styles.hoverBubble}
+              style={{
+                transform: `translate(${pointerPosition.x + 14}px, ${pointerPosition.y + 14}px)`,
+              }}
+            >
+              {activeProject.summary}
+            </div>,
+            document.body
+          )
+          : null}
 
         <div className={styles.moreWrap}>
           <Link ref={moreRef} to="/projects" className={styles.moreButton}>

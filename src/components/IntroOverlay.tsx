@@ -16,7 +16,7 @@ const greetings = [
 ]
 
 const easing: [number, number, number, number] = [0.16, 1, 0.3, 1]
-const wordHoldDurations = [800, 800, 600, 450, 320, 220, 150, 100, 100, 100]
+const wordHoldDurations = [600, 600, 500, 400, 300, 300, 250, 220, 200, 180]
 const EXIT_DURATION = 1100
 
 interface IntroOverlayProps {

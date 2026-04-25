@@ -1,31 +1,28 @@
 import {
-  DribbbleLogo,
   GithubLogo,
   LinkedinLogo,
-  TwitterLogo,
 } from '@phosphor-icons/react'
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 import { useMagneticHover } from '../hooks/useMagneticHover'
 import styles from './HeroSection.module.css'
 
-const introWords = ['Hello,', "I'm"]
+const introWords = ['Hello,', "I'm", "Mehmet Ali"]
 
 const floatingBadges = [
-  '// full-stack dev',
-  '// ui engineer',
-  '// react + node',
+  '// frontend developer',
+  '// software engineering student',
+  '// istanbul, turkey',
 ]
 
-const roleLines = ['WHAT I DO', 'FULL-STACK DEV', 'UI ENGINEER']
+const roleLines = ['THINK', 'DESIGN', '& DEVELOP']
 
 const badgeClassNames = [styles.badgeOne, styles.badgeTwo, styles.badgeThree]
 
 const socialLinks = [
-  { href: 'https://www.linkedin.com', label: 'LinkedIn', icon: LinkedinLogo },
-  { href: 'https://github.com', label: 'GitHub', icon: GithubLogo },
-  { href: 'https://dribbble.com', label: 'Dribbble', icon: DribbbleLogo },
-  { href: 'https://twitter.com', label: 'Twitter', icon: TwitterLogo },
+  { href: 'https://github.com/mehmetali-ozturk', label: 'GitHub', icon: GithubLogo },
+  { href: 'https://www.linkedin.com/in/mehmet-ali-ozturk-/', label: 'LinkedIn', icon: LinkedinLogo },
 ]
 
 const easing: [number, number, number, number] = [0.16, 1, 0.3, 1]
@@ -56,13 +53,55 @@ function SocialIconLink({ href, label, icon: Icon }: SocialIconProps) {
 
 function HeroSection() {
   const emailRef = useMagneticHover<HTMLAnchorElement>()
+  const heroRef = useRef<HTMLElement>(null)
+  const blob1Ref = useRef<HTMLDivElement>(null)
+  const mouseRef = useRef({ x: 0, y: 0 })
+  const blob1Pos = useRef({ x: 0, y: 0 })
+  const rafRef = useRef<number>(0)
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const hero = heroRef.current
+      if (!hero) return
+      const rect = hero.getBoundingClientRect()
+      mouseRef.current = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      }
+    }
+
+    const loop = () => {
+      const blob1 = blob1Ref.current
+      if (blob1) {
+        blob1Pos.current.x += (mouseRef.current.x - blob1Pos.current.x) * 0.04
+        blob1Pos.current.y += (mouseRef.current.y - blob1Pos.current.y) * 0.04
+        blob1.style.transform = `translate(${blob1Pos.current.x - 200}px, ${blob1Pos.current.y - 200}px)`
+      }
+      rafRef.current = requestAnimationFrame(loop)
+    }
+
+    window.addEventListener('mousemove', handleMouseMove)
+    rafRef.current = requestAnimationFrame(loop)
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      cancelAnimationFrame(rafRef.current)
+    }
+  }, [])
 
   return (
-    <section className={styles.heroSection} id="home">
+    <section className={styles.heroSection} id="home" ref={heroRef}>
+      {/* ── Lava lamp blobs ── */}
+      <div className={styles.blobContainer} aria-hidden="true">
+        <div ref={blob1Ref} className={`${styles.blob} ${styles.blob1}`} />
+        <div className={`${styles.blob} ${styles.blob2}`} />
+        <div className={`${styles.blob} ${styles.blob3}`} />
+        <div className={`${styles.blob} ${styles.blob4}`} />
+      </div>
+
       <div className={styles.wrapper}>
         <div className={styles.heroBody}>
           <div className={styles.copyBlock}>
-            <p className={styles.kicker}>Portfolio // Mehmet Ali</p>
 
             <div className={styles.introRow}>
               {introWords.map((word, index) => (
@@ -81,14 +120,6 @@ function HeroSection() {
               ))}
             </div>
 
-            <motion.h1
-              className={styles.name}
-              initial={{ y: -64, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.88, delay: 0.24, ease: easing }}
-            >
-              MEHMET ALİ
-            </motion.h1>
 
             <motion.div
               className={styles.roleStack}
@@ -107,7 +138,7 @@ function HeroSection() {
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.45, ease: easing }}
             >
-              Building bold interfaces with clear systems and lightweight motion.
+              bold interfaces with clear systems and lightweight motion.
             </motion.p>
           </div>
 
@@ -131,8 +162,9 @@ function HeroSection() {
           ))}
         </div>
 
+        {/* ── Bottom social bar ── */}
         <div className={styles.bottomBar}>
-          <p className={styles.quote}>Simplicity is the soul of efficiency.</p>
+          <p className={styles.quote}>"wow"</p>
 
           <div className={styles.socialGroup}>
             {socialLinks.map((social) => (
@@ -148,9 +180,9 @@ function HeroSection() {
           <a
             ref={emailRef}
             className={styles.emailLink}
-            href="mailto:mehmetali@portfolio.dev"
+            href="mailto:mehmetali.ozturk@hotmail.com"
           >
-            mehmetali@portfolio.dev
+            mehmetali.ozturk@hotmail.com
           </a>
         </div>
       </div>

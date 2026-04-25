@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import {
@@ -9,10 +10,18 @@ import { useMagneticHover } from '../hooks/useMagneticHover'
 import styles from './AboutPage.module.css'
 
 const principles = [
-  'Clarity before complexity',
-  'Meaningful motion over noisy interactions',
-  'Scalable systems with human warmth',
+  'Hogarth · Freelance Frontend Developer · July 2025 – Present',
+  'Localization of global client websites for international markets',
+  'Altınbaş University · Software Engineering · 2023 – Present',
 ]
+
+const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 32 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.72, delay, ease },
+})
 
 function AboutPage() {
   const ctaRef = useMagneticHover<HTMLAnchorElement>()
@@ -21,13 +30,13 @@ function AboutPage() {
     <>
       <section className={styles.page}>
         <div className="section-shell">
-          <header className={styles.head}>
+          <motion.header className={styles.head} {...fadeUp(0.05)}>
             <p>About Me</p>
-            <h1>Designing serene products from strategy to code.</h1>
-          </header>
+            <h1>Software Engineering student &amp; Frontend Developer based in Istanbul.</h1>
+          </motion.header>
 
           <div className={styles.layout}>
-            <div className={styles.copy}>
+            <motion.div className={styles.copy} {...fadeUp(0.18)}>
               {aboutHighlights.map((line) => (
                 <p key={line} className={styles.highlight}>
                   {line}
@@ -45,16 +54,19 @@ function AboutPage() {
               <Link ref={ctaRef} to="/projects" className={styles.cta}>
                 Explore Projects
               </Link>
-            </div>
+            </motion.div>
 
-            <aside className={`${styles.statsCard} glass-card`}>
+            <motion.aside
+              className={`${styles.statsCard} glass-card`}
+              {...fadeUp(0.28)}
+            >
               {aboutStats.map((stat) => (
                 <div key={stat.label}>
                   <strong>{stat.value}</strong>
                   <span>{stat.label}</span>
                 </div>
               ))}
-            </aside>
+            </motion.aside>
           </div>
         </div>
       </section>

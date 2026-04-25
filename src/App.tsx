@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import styles from './App.module.css'
-import CustomCursor from './components/CustomCursor'
 import IntroOverlay from './components/IntroOverlay'
 import Navbar from './components/Navbar'
 import AboutPage from './pages/AboutPage'
@@ -24,7 +23,6 @@ function App() {
   return (
     <div className={styles.appShell}>
       <ScrollToTop />
-      <CustomCursor />
       <Navbar />
       <main className={styles.mainArea}>
         <Routes>
