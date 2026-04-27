@@ -147,7 +147,50 @@ export const featuredProjects: FeaturedProject[] = [
         { layer: 'API', tech: 'TMDB API' },
       ],
     },
+  },  
+  {
+    name: 'Istanbul Minare',
+    summary:
+      'Corporate website for a restoration company with premium UI and smooth animations',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'React Lenis'],
+    href: 'https://istanbul-minare.vercel.app/',
+    visualLabel: 'Frontend Development · 2026',
+    visualGradient:
+      'linear-gradient(130deg, rgba(26, 79, 122, 0.75), rgba(201, 168, 76, 0.65), rgba(250, 250, 247, 0.22))',
+    detail: {
+      description:
+        'A modern, high-performance, and interactive corporate website developed for a company specializing in mosque and minaret restoration across Turkey. By combining traditional architectural aesthetics with smooth animations and modern web technologies, the brand was given a "premium" digital identity.',
+      liveUrl: 'https://github.com/mehmetali-ozturk/istanbul-minare',
+      features: [
+        {
+          category: 'Core',
+          items: [
+            'Custom corporate UI design (Navy and Gold color palette)',
+            'Flawless smooth scrolling integration using React Lenis',
+            'Complex parallax and scroll-linked depth effects with Framer Motion',
+            'Interactive, swipe-supported Hero Slider and Photo Gallery',
+          ],
+        },
+        {
+          category: 'Modules',
+          items: [
+            'Easily updatable static JSON-based content architecture',
+            'Hardware-accelerated dynamic background SVG motifs',
+            'Device-agnostic, 100% responsive mobile-first grid architecture',
+            'Parallax effect Footer and custom-designed interactive Contact cards',
+          ],
+        },
+      ],
+      techStack: [
+        { layer: 'Framework', tech: 'Next.js 14 (App Router)' },
+        { layer: 'UI', tech: 'React 18 · Tailwind CSS 3.4' },
+        { layer: 'Animations', tech: 'Framer Motion · React Lenis' },
+        { layer: 'Data & State', tech: 'Static JSON Data Delivery' },
+        { layer: 'Optimization', tech: 'Next Image Optimization · CSS Layer Compositing' },
+      ],
+    },
   },
+
 ]
 
 export const allProjects: FeaturedProject[] = [
