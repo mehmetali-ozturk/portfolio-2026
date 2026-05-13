@@ -9,7 +9,6 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/projects', label: 'My Projects' },
   { to: '/about', label: 'About Me' },
-  { to: '/#contact', label: 'Contact' },
 ]
 
 const socialLinks = [
@@ -39,6 +38,9 @@ function Footer() {
               {item.label}
             </NavLink>
           ))}
+          <a href="mailto:mehmetali.ozturk@hotmail.com" className={styles.navLink}>
+            Contact
+          </a>
         </nav>
 
         {/* Right: social links */}

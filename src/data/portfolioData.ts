@@ -1,5 +1,6 @@
 export interface ProjectDetail {
   description: string
+  impact?: string
   features: { category: string; items: string[] }[]
   techStack: { layer: string; tech: string }[]
   liveUrl: string
@@ -46,19 +47,19 @@ export const services: ServiceItem[] = [
   {
     title: 'UI/UX Design',
     description:
-      'Crafting clean, user-centered interfaces with modern design principles and attention to detail.',
+      'Designing clean, user-centered interfaces with strong visual hierarchy, interaction details, and responsive polish.',
     icon: 'ui',
   },
   {
-    title: 'Full-Stack Development',
+    title: 'Frontend Development',
     description:
-      'Building performant web applications with Next.js, TypeScript, React and Node.js.',
+      'Building fast, maintainable web experiences with React, Next.js, TypeScript, and production-ready component systems.',
     icon: 'fullstack',
   },
   {
-    title: 'Digital Strategy',
+    title: 'Localization & QA',
     description:
-      'Localization, market-specific web experiences, and scalable frontend architecture.',
+      'Adapting global websites for local markets while fixing layout shifts, responsive issues, and UI consistency gaps.',
     icon: 'strategy',
   },
 ]
@@ -76,6 +77,8 @@ export const featuredProjects: FeaturedProject[] = [
     detail: {
       description:
         'Comprehensive police department management system built for FiveM roleplay communities. Supports dual LAPD/LASD themes with role-based access control across 15 modules and 60+ granular permissions.',
+      impact:
+        'Gives department admins a central command surface for permissions, personnel, reports, and community-facing workflows that would otherwise be scattered across manual tools.',
       liveUrl: 'https://westlapd.com',
       features: [
         {
@@ -123,6 +126,8 @@ export const featuredProjects: FeaturedProject[] = [
     detail: {
       description:
         'Solves "decision fatigue" by letting users quickly discover films through an intuitive swipe interface. Supports both anonymous (local storage) and authenticated (Supabase cloud sync) usage.',
+      impact:
+        'Turns movie discovery into a fast, low-friction flow while preserving watchlists across anonymous and signed-in sessions.',
       liveUrl: 'https://movier-nine.vercel.app',
       githubUrl: 'https://github.com/mehmetali-ozturk/movier',
       features: [
@@ -153,14 +158,16 @@ export const featuredProjects: FeaturedProject[] = [
     summary:
       'Corporate website for a restoration company with premium UI and smooth animations',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'React Lenis'],
-    href: 'https://istanbul-minare.vercel.app/',
+    href: 'https://istanbulminare.com/',
     visualLabel: 'Frontend Development · 2026',
     visualGradient:
       'linear-gradient(130deg, rgba(26, 79, 122, 0.75), rgba(201, 168, 76, 0.65), rgba(250, 250, 247, 0.22))',
     detail: {
       description:
         'A modern, high-performance, and interactive corporate website developed for a company specializing in mosque and minaret restoration across Turkey. By combining traditional architectural aesthetics with smooth animations and modern web technologies, the brand was given a "premium" digital identity.',
-      liveUrl: 'https://github.com/mehmetali-ozturk/istanbul-minare',
+      impact:
+        'Positions a traditional restoration business with a more premium, trustworthy digital presence and clearer service presentation.',
+      liveUrl: 'https://istanbulminare.com/',
       features: [
         {
           category: 'Core',
@@ -207,6 +214,8 @@ export const allProjects: FeaturedProject[] = [
     detail: {
       description:
         'Professional platform for FiveM server owners to browse and purchase scripts. Features a glassmorphism UI, multi-page structure, responsive dark theme, and SEO optimization.',
+      impact:
+        'Creates a sharper storefront experience for server owners to evaluate products, community context, and brand credibility in one place.',
       liveUrl: 'https://nullsect.vercel.app',
       features: [
         {
@@ -230,14 +239,16 @@ export const allProjects: FeaturedProject[] = [
     name: 'Web Portfolio',
     summary:
       'Personal portfolio with cinematic, dynamic UI',
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    tags: ['React', 'TypeScript', 'Vite', 'CSS Modules'],
     href: 'https://mehmetali.tech',
     visualLabel: 'Frontend Development · 2026',
     visualGradient:
       'linear-gradient(135deg, rgba(17,17,19,0.72), rgba(15, 91, 73,0.58), rgba(212,212,216,0.4))',
     detail: {
       description:
-        'Personal portfolio built with Next.js and TypeScript. Highly stylized, dynamic, and cinematic user interface designed to leave a lasting impression.',
+        'Personal portfolio built with React, Vite, and TypeScript. Highly stylized, dynamic, and cinematic user interface designed to leave a lasting impression.',
+      impact:
+        'Packages project work, technical range, and visual taste into a focused portfolio experience for clients and hiring teams.',
       liveUrl: 'https://mehmetali.tech',
       features: [
         {
@@ -251,8 +262,8 @@ export const allProjects: FeaturedProject[] = [
         },
       ],
       techStack: [
-        { layer: 'Framework', tech: 'Next.js · TypeScript' },
-        { layer: 'Styling', tech: 'Tailwind CSS' },
+        { layer: 'Framework', tech: 'React · Vite · TypeScript' },
+        { layer: 'Styling', tech: 'CSS Modules' },
         { layer: 'Deployment', tech: 'Vercel' },
       ],
     },

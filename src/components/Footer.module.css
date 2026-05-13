@@ -127,7 +127,7 @@
 .wordClip {
   margin-top: auto;
   width: 100%;
-  height: clamp(46px, 8.2vw, 110px);
+  height: clamp(44px, 7.6vw, 98px);
   overflow: hidden;
   border-top: 1px solid rgba(15, 91, 73, 0.2);
   display: flex;
@@ -138,12 +138,14 @@
 .wordmark {
   margin: 0;
   font-family: 'Syne', sans-serif;
-  font-size: clamp(80px, 15vw, 200px);
-  line-height: 0.86;
-  letter-spacing: 0.03em;
+  font-size: clamp(58px, 13.7vw, 188px);
+  line-height: 0.78;
+  letter-spacing: 0;
   font-weight: 800;
   color: rgba(15, 91, 73, 0.92);
   text-align: center;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 /* ── Responsive ── */

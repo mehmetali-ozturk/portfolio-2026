@@ -1,0 +1,26 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#FBFBF8"/>
+  <rect x="40" y="40" width="1120" height="550" rx="34" fill="#111214"/>
+  <circle cx="1010" cy="128" r="220" fill="#0F5B49" fill-opacity="0.28"/>
+  <circle cx="186" cy="516" r="180" fill="#0F5B49" fill-opacity="0.18"/>
+  <path d="M82 118H1118" stroke="#0F5B49" stroke-opacity="0.42"/>
+  <text x="82" y="92" fill="#0F5B49" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" letter-spacing="6">
+    MEHMET ALI OZTURK
+  </text>
+  <text x="82" y="262" fill="#FBFBF8" font-family="Syne, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="2">
+    FRONTEND
+  </text>
+  <text x="82" y="358" fill="#FBFBF8" font-family="Syne, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="2">
+    DEVELOPER
+  </text>
+  <text x="86" y="424" fill="#D4D4D8" font-family="JetBrains Mono, monospace" font-size="25" letter-spacing="2">
+    React . TypeScript . Next.js . Motion
+  </text>
+  <text x="86" y="482" fill="#FBFBF8" fill-opacity="0.72" font-family="JetBrains Mono, monospace" font-size="22">
+    Bold interfaces with clear systems and lightweight motion.
+  </text>
+  <rect x="85" y="516" width="252" height="42" rx="21" fill="#0F5B49"/>
+  <text x="112" y="544" fill="#FBFBF8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" letter-spacing="2">
+    mehmetali.tech
+  </text>
+</svg>

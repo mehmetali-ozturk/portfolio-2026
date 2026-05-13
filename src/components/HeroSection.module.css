@@ -16,7 +16,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.08;
+  opacity: 0.055;
   background: #0F5B49;
 }
 
@@ -36,8 +36,8 @@
   height: 320px;
   top: 10%;
   right: 15%;
-  opacity: 0.06;
-  animation: floatBlob2 18s ease-in-out infinite;
+  opacity: 0.045;
+  animation: floatBlob2 28s ease-in-out infinite;
 }
 
 .blob3 {
@@ -45,8 +45,8 @@
   height: 280px;
   bottom: 15%;
   left: 20%;
-  opacity: 0.07;
-  animation: floatBlob3 22s ease-in-out infinite;
+  opacity: 0.05;
+  animation: floatBlob3 34s ease-in-out infinite;
 }
 
 .blob4 {
@@ -54,8 +54,8 @@
   height: 240px;
   bottom: 5%;
   right: 25%;
-  opacity: 0.05;
-  animation: floatBlob4 26s ease-in-out infinite;
+  opacity: 0.04;
+  animation: floatBlob4 40s ease-in-out infinite;
 }
 
 @keyframes floatBlob2 {
@@ -206,8 +206,8 @@
     radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.88), transparent 48%),
     radial-gradient(circle at 50% 50%, rgba(15, 91, 73, 0.32), rgba(15, 91, 73, 0) 70%),
     radial-gradient(circle at 45% 45%, rgba(245, 240, 235, 0.92), rgba(255, 255, 255, 0.1) 78%);
-  filter: blur(1px);
-  opacity: 0.92;
+  filter: blur(2px);
+  opacity: 0.62;
   z-index: 1;
 }
 

@@ -144,8 +144,8 @@ function HeroSection() {
 
           <motion.div
             className={styles.sparkle}
-            animate={{ rotate: [0, 16, 0], scale: [1, 1.05, 1] }}
-            transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+            animate={{ rotate: [0, 8, 0], scale: [1, 1.025, 1] }}
+            transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
             aria-hidden="true"
           />
 
