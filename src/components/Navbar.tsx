@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useMagneticHover } from '../hooks/useMagneticHover'
 import styles from './Navbar.module.css'
 
@@ -38,13 +38,13 @@ function Navbar() {
           ))}
         </nav>
 
-        <a
+        <Link
           ref={contactRef}
           className={styles.contactButton}
-          href="mailto:mehmetali.ozturk@hotmail.com"
+          to="/#contact"
         >
           Contact Me
-        </a>
+        </Link>
       </div>
     </motion.header>
   )

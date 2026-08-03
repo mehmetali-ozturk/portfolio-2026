@@ -8,11 +8,19 @@ import HomePage from './pages/HomePage'
 import ProjectsPage from './pages/ProjectsPage'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-  }, [pathname])
+  }, [pathname, hash])
 
   return null
 }

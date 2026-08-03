@@ -5,6 +5,7 @@ import {
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { useMagneticHover } from '../hooks/useMagneticHover'
 import styles from './HeroSection.module.css'
 
@@ -177,13 +178,13 @@ function HeroSection() {
             ))}
           </div>
 
-          <a
+          <Link
             ref={emailRef}
             className={styles.emailLink}
-            href="mailto:mehmetali.ozturk@hotmail.com"
+            to="/#contact"
           >
-            mehmetali.ozturk@hotmail.com
-          </a>
+            Get in Touch
+          </Link>
         </div>
       </div>
     </section>

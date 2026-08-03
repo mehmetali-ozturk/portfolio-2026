@@ -2,7 +2,7 @@ import {
   GithubLogo,
   LinkedinLogo,
 } from '@phosphor-icons/react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import styles from './Footer.module.css'
 
 const navLinks = [
@@ -61,9 +61,9 @@ function Footer() {
       {/* ── Bottom bar ── */}
       <div className={`${styles.bottomBar} section-shell`}>
         <p className={styles.copyright}>© 2026 Mehmet Ali Öztürk</p>
-        <a href="mailto:mehmetali.ozturk@hotmail.com" className={styles.emailLink}>
-          mehmetali.ozturk@hotmail.com
-        </a>
+        <Link to="/#contact" className={styles.emailLink}>
+          Get in Touch
+        </Link>
       </div>
 
       {/* ── Wordmark ── */}
