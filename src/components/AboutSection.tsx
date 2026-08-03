@@ -15,7 +15,7 @@ function AboutSection() {
     <section
       id="about"
       ref={ref}
-      className={`${styles.aboutSection} reveal-up ${isVisible ? 'is-visible' : ''}`}
+      className={`${styles.aboutSection} blur-reveal ${isVisible ? 'is-visible' : ''}`}
     >
       <div className={`${styles.layout} section-shell`}>
         <span className={styles.watermark}>ABOUT ME</span>
