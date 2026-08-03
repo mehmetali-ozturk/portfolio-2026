@@ -35,7 +35,7 @@ export const aboutHighlights = [
 ]
 
 export const aboutDetail =
-  'Currently working as a Freelance Frontend Developer at Hogarth (July 2025 – Present), where I localize and adapt global client websites for international markets. I collaborate with DQA, ISV, and Content teams for localized content integration, and resolve UI/UX bugs, layout shifts, and responsive design issues.'
+  'Currently working as a Freelance Frontend Developer at WPP Production (July 2025 – Present), where I localize and adapt global client websites for international markets. I collaborate with DQA, ISV, and Content teams for localized content integration, and resolve UI/UX bugs, layout shifts, and responsive design issues.'
 
 export const aboutStats = [
   { label: 'Years Experience', value: '2+' },

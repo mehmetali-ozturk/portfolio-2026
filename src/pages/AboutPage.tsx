@@ -19,7 +19,7 @@ const timelineItems = [
   {
     period: 'Jul 2025 - Present',
     title: 'Freelance Frontend Developer',
-    meta: 'Hogarth',
+    meta: 'WPP Production',
     description:
       'Working on global website localization, content integration, responsive QA, and production UI fixes across market-specific pages.',
   },
@@ -67,7 +67,7 @@ function AboutPage() {
             <motion.div className={styles.copy} {...fadeUp(0.18)}>
               <section className={styles.currentCard}>
                 <span>Currently</span>
-                <h2>Freelance Frontend Developer at Hogarth</h2>
+                <h2>Freelance Frontend Developer at WPP Production</h2>
                 <p>{aboutDetail}</p>
 
                 <ul className={styles.focusList}>
