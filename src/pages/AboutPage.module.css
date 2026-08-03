@@ -17,42 +17,154 @@
   font-style: italic;
 }
 
+.lede {
+  margin-top: 1rem;
+  max-width: 720px;
+  color: rgba(68, 63, 56, 0.82);
+  font-size: clamp(0.96rem, 1.45vw, 1.08rem);
+}
+
 .layout {
   margin-top: 1.8rem;
   display: grid;
   gap: 1.3rem;
 }
 
-.highlight {
-  font-size: clamp(1.15rem, 2.6vw, 1.7rem);
-  line-height: 1.38;
-  color: rgba(26, 26, 26, 0.92);
-  margin-bottom: 0.62rem;
-  font-weight: 600;
+.copy {
+  display: grid;
+  gap: 1rem;
 }
 
-.detail {
-  margin-top: 0.7rem;
+.currentCard {
+  border: 1px solid rgba(15, 91, 73, 0.26);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.54);
+  box-shadow: 0 16px 44px rgba(15, 91, 73, 0.1);
+  padding: clamp(1rem, 2.2vw, 1.4rem);
+}
+
+.currentCard span,
+.kicker {
+  display: inline-block;
+  color: var(--pale-gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.currentCard h2 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.05;
+  color: rgba(26, 26, 26, 0.94);
+}
+
+.currentCard p {
+  margin-top: 0.8rem;
   color: rgba(68, 63, 56, 0.84);
 }
 
-.principles {
+.focusList {
   list-style: none;
-  margin: 1rem 0 1.3rem;
+  margin: 1rem 0 0;
   padding: 0;
   display: grid;
   gap: 0.45rem;
 }
 
-.principles li {
+.focusList li {
+  position: relative;
+  padding-left: 1rem;
+  color: rgba(32, 48, 38, 0.86);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.focusList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--pale-gold);
+}
+
+.storyBlock,
+.timelineBlock,
+.valuesBlock {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.highlight {
+  font-size: clamp(1.02rem, 2.1vw, 1.34rem);
+  line-height: 1.45;
+  color: rgba(26, 26, 26, 0.92);
+  font-weight: 600;
+}
+
+.timeline {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.timelineItem {
   border: 1px solid rgba(15, 91, 73, 0.28);
   background: rgba(255, 255, 255, 0.52);
-  border-radius: 12px;
-  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  padding: 0.85rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.timelineItem > span {
+  color: var(--pale-gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.timelineItem h3 {
+  font-size: 1.22rem;
+  line-height: 1.1;
+  color: rgba(26, 26, 26, 0.94);
+}
+
+.timelineItem p {
+  color: rgba(68, 63, 56, 0.82);
+  font-size: 0.88rem;
+}
+
+.timelineMeta {
+  margin-top: 0.2rem;
+  margin-bottom: 0.38rem;
+  color: var(--warm-ink) !important;
+  font-weight: 700;
+}
+
+.valuesList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.valuesList li {
+  border: 1px solid rgba(15, 91, 73, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 0.5rem 0.8rem;
+  color: var(--warm-ink);
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 0.72rem;
-  color: var(--warm-ink);
 }
 
 .cta {
@@ -101,5 +213,9 @@
   .layout {
     grid-template-columns: 1fr minmax(280px, 340px);
     align-items: start;
+  }
+
+  .timelineItem {
+    grid-template-columns: 150px 1fr;
   }
 }

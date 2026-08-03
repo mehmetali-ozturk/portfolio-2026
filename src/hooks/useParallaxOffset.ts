@@ -6,7 +6,6 @@ export function useParallaxOffset<T extends HTMLElement>(speed = 0.1) {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setOffset(0)
       return
     }
 

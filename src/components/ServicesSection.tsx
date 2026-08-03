@@ -21,7 +21,7 @@ function ServicesSection() {
       <div className="section-shell">
         <header className={styles.head}>
           <p>What I Do</p>
-          <h2>Crafted disciplines for complete digital experiences.</h2>
+          <h2>Design-minded development for polished web experiences.</h2>
         </header>
 
         <div className={styles.cardGrid}>

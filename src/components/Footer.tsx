@@ -9,7 +9,6 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/projects', label: 'My Projects' },
   { to: '/about', label: 'About Me' },
-  { to: '/#contact', label: 'Contact' },
 ]
 
 const socialLinks = [
@@ -39,6 +38,9 @@ function Footer() {
               {item.label}
             </NavLink>
           ))}
+          <Link to="/#contact" className={styles.navLink}>
+            Contact
+          </Link>
         </nav>
 
         {/* Right: social links */}

@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from './CustomCursor.module.css'
 
+const hasFinePointer = () =>
+  typeof window !== 'undefined' && !window.matchMedia('(pointer: coarse)').matches
+
 function CustomCursor() {
-  const [enabled, setEnabled] = useState(false)
+  const [enabled] = useState(hasFinePointer)
   const [visible, setVisible] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
 
@@ -10,14 +13,7 @@ function CustomCursor() {
   const currentRef = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
-    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches
-
-    if (isCoarsePointer) {
-      setEnabled(false)
-      return
-    }
-
-    setEnabled(true)
+    if (!enabled) return
 
     let frameId = 0
 
@@ -57,7 +53,7 @@ function CustomCursor() {
       window.removeEventListener('mouseout', hideCursor)
       window.removeEventListener('blur', hideCursor)
     }
-  }, [])
+  }, [enabled])
 
   if (!enabled) {
     return null

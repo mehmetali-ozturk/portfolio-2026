@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react'
+import React, { useState, useRef, useCallback, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { X, ArrowUpRight } from 'lucide-react'
 import Footer from '../components/Footer'
@@ -44,9 +44,12 @@ function ProjectsPage() {
   const [overlay, setOverlay] = useState<OverlayState | null>(null)
   const [closing, setClosing] = useState(false)
   const overlayRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const lastTriggerRef = useRef<HTMLElement | null>(null)
 
   const openOverlay = useCallback((project: FeaturedProject, e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
+    lastTriggerRef.current = e.currentTarget
     setClosing(false)
     setOverlay({ project, originRect: rect })
   }, [])
@@ -56,8 +59,49 @@ function ProjectsPage() {
     setTimeout(() => {
       setOverlay(null)
       setClosing(false)
-    }, 420)
+      lastTriggerRef.current?.focus()
+    }, 340)
   }, [])
+
+  useEffect(() => {
+    if (!overlay) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.setTimeout(() => closeButtonRef.current?.focus(), 0)
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeOverlay()
+        return
+      }
+
+      if (event.key !== 'Tab' || !overlayRef.current) return
+
+      const focusableElements = overlayRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+
+      if (!firstElement || !lastElement) return
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault()
+        lastElement.focus()
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault()
+        firstElement.focus()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [closeOverlay, overlay])
 
   // Compute CSS custom properties for origin animation
   const originStyle = overlay
@@ -92,7 +136,14 @@ function ProjectsPage() {
                   onClick={(e) => openOverlay(project, e)}
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => e.key === 'Enter' && openOverlay(project, e as unknown as React.MouseEvent<HTMLElement>)}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return
+                    event.preventDefault()
+                    const rect = event.currentTarget.getBoundingClientRect()
+                    lastTriggerRef.current = event.currentTarget
+                    setClosing(false)
+                    setOverlay({ project, originRect: rect })
+                  }}
                   {...fadeUp(0.12 + index * 0.08)}
                 >
                   {/* Info block: name + description + year */}
@@ -128,7 +179,12 @@ function ProjectsPage() {
           aria-modal="true"
           aria-label={overlay.project.name}
         >
-          <button className={styles.closeBtn} onClick={closeOverlay} aria-label="Close">
+          <button
+            ref={closeButtonRef}
+            className={styles.closeBtn}
+            onClick={closeOverlay}
+            aria-label="Close"
+          >
             <X size={20} />
           </button>
           {/* Top accent band */}
@@ -149,6 +205,13 @@ function ProjectsPage() {
             <p className={styles.overlayDesc}>
               {overlay.project.detail?.description ?? overlay.project.summary}
             </p>
+
+            {overlay.project.detail?.impact && (
+              <div className={styles.impactBox}>
+                <p>Outcome</p>
+                <span>{overlay.project.detail.impact}</span>
+              </div>
+            )}
 
             {/* Feature groups */}
             {overlay.project.detail?.features.map((group) => (
