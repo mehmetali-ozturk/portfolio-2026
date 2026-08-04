@@ -36,6 +36,14 @@ function Navbar() {
               {item.label}
             </NavLink>
           ))}
+          <a
+            className={styles.navLink}
+            href="/resume/cv.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Resume
+          </a>
         </nav>
 
         <Link

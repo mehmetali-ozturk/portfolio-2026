@@ -271,18 +271,18 @@ export const allProjects: FeaturedProject[] = [
 ]
 
 export const techStack: TechItem[] = [
-  { name: 'JavaScript', iconClass: 'devicon-javascript-plain' },
-  { name: 'TypeScript', iconClass: 'devicon-typescript-plain' },
-  { name: 'HTML', iconClass: 'devicon-html5-plain' },
-  { name: 'CSS', iconClass: 'devicon-css3-plain' },
-  { name: 'Java', iconClass: 'devicon-java-plain' },
-  { name: 'C', iconClass: 'devicon-c-plain' },
   { name: 'React', iconClass: 'devicon-react-original' },
   { name: 'Next.js', iconClass: 'devicon-nextjs-plain' },
-  { name: 'Node.js', iconClass: 'devicon-nodejs-plain' },
+  { name: 'TypeScript', iconClass: 'devicon-typescript-plain' },
+  { name: 'JavaScript', iconClass: 'devicon-javascript-plain' },
   { name: 'Tailwind CSS', iconClass: 'devicon-tailwindcss-original' },
+  { name: 'HTML', iconClass: 'devicon-html5-plain' },
+  { name: 'CSS', iconClass: 'devicon-css3-plain' },
+  { name: 'Node.js', iconClass: 'devicon-nodejs-plain' },
   { name: 'Supabase', iconClass: 'devicon-supabase-plain' },
   { name: 'Amazon S3', iconClass: 'devicon-amazonwebservices-plain' },
   { name: 'Git', iconClass: 'devicon-git-plain' },
   { name: 'GitHub', iconClass: 'devicon-github-plain' },
+  { name: 'Java', iconClass: 'devicon-java-plain' },
+  { name: 'C', iconClass: 'devicon-c-plain' },
 ]
