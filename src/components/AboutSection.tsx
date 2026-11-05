@@ -5,7 +5,7 @@ import { useMagneticHover } from '../hooks/useMagneticHover'
 import styles from './AboutSection.module.css'
 
 const aboutSummary =
-  'Software Engineering student & Frontend Developer. Building fast, modern web experiences with Next.js, TypeScript, and React.'
+  'Software Engineering student & Frontend Developer. Building fast, modern web experiences and full-stack products with Next.js, TypeScript, and React.'
 
 function AboutSection() {
   const { ref, isVisible } = useInView<HTMLElement>()

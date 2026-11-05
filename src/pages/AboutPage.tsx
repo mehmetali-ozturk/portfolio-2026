@@ -13,6 +13,7 @@ const currentFocus = [
   'Localizing and adapting global client websites for international markets.',
   'Resolving UI/UX bugs, layout shifts, and responsive issues across production pages.',
   'Collaborating with DQA, ISV, and Content teams to ship market-specific web experiences.',
+  'Building Sporliyo and NullSect: a multi-tenant SaaS with mobile apps, and a FiveM script storefront.',
 ]
 
 const timelineItems = [
@@ -22,6 +23,13 @@ const timelineItems = [
     meta: 'WPP Production',
     description:
       'Working on global website localization, content integration, responsive QA, and production UI fixes across market-specific pages.',
+  },
+  {
+    period: '2025 - Present',
+    title: 'Independent Product Development',
+    meta: 'Sporliyo · NullSect',
+    description:
+      'Designing, building, and shipping my own products: a multi-tenant football school SaaS with iOS/Android apps, and a FiveM script studio with a Tebex-powered storefront.',
   },
   {
     period: '2023 - Present',
