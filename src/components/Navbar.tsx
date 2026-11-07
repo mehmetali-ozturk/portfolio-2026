@@ -43,12 +43,13 @@ function Navbar() {
             rel="noreferrer"
           >
             Resume
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </nav>
 
         <Link
           ref={contactRef}
-          className={styles.contactButton}
+          className={`btn btn-outline ${styles.contactButton}`}
           to="/#contact"
         >
           Contact Me

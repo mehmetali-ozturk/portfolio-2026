@@ -1,32 +1,16 @@
 .section {
-  padding-block: clamp(4rem, 9vw, 6rem);
-}
-
-.head p {
-  margin-bottom: 0.58rem;
-  color: var(--pale-gold);
-  text-transform: uppercase;
-  font-size: 0.79rem;
-  letter-spacing: 0.22em;
-}
-
-.head h2 {
-  max-width: 650px;
-  font-size: clamp(2rem, 5vw, 3.35rem);
-  line-height: 1.05;
-  color: rgba(26, 26, 26, 0.92);
-  font-style: italic;
+  padding-block: var(--section-space);
 }
 
 .cardGrid {
-  margin-top: 1.8rem;
+  margin-top: 2rem;
   display: grid;
   gap: 1rem;
 }
 
 .card {
-  border-radius: 24px;
-  padding: 1.3rem;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
   transition:
     transform 460ms var(--ease-out-expo),
     border-color 460ms var(--ease-out-expo),
@@ -35,7 +19,7 @@
 }
 
 .card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-4px);
   border-color: rgba(15, 91, 73, 0.64);
   box-shadow:
     0 18px 38px rgba(15, 91, 73, 0.2),
@@ -46,7 +30,7 @@
 .iconWrap {
   width: 2.7rem;
   height: 2.7rem;
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -57,14 +41,14 @@
 }
 
 .card h3 {
-  font-size: 1.55rem;
-  margin-bottom: 0.58rem;
-  color: rgba(26, 26, 26, 0.94);
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  margin-bottom: 0.6rem;
+  color: var(--text-strong);
 }
 
 .card p {
-  color: rgba(68, 63, 56, 0.82);
-  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
 }
 
 @media (min-width: 860px) {

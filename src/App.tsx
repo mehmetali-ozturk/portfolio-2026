@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import { ReactLenis, useLenis } from 'lenis/react'
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
@@ -52,7 +53,7 @@ function App() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ReactLenis
         root
         options={{
@@ -76,7 +77,7 @@ function App() {
         </main>
         {!isIntroComplete && <IntroOverlay onComplete={completeIntro} />}
       </div>
-    </>
+    </MotionConfig>
   )
 }
 

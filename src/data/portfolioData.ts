@@ -28,6 +28,19 @@ export interface TechItem {
   iconClass: string
 }
 
+export interface SocialLink {
+  label: string
+  href: string
+  icon: 'github' | 'linkedin'
+}
+
+export const socialLinks: SocialLink[] = [
+  { label: 'GitHub', href: 'https://github.com/mehmetali-ozturk', icon: 'github' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mehmet-ali-ozturk-/', icon: 'linkedin' },
+]
+
+export const resumeHref = '/resume/cv.pdf'
+
 export const aboutHighlights = [
   'Software Engineering student and Frontend Developer with professional experience in website localization and global content integration.',
   'Proficient in modern web technologies including Next.js, TypeScript, React, and Tailwind CSS.',

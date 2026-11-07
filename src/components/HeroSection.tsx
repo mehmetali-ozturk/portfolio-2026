@@ -6,6 +6,7 @@ import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { socialLinks, type SocialLink } from '../data/portfolioData'
 import { useMagneticHover } from '../hooks/useMagneticHover'
 import styles from './HeroSection.module.css'
 
@@ -21,10 +22,10 @@ const roleLines = ['THINK', 'DESIGN', '& DEVELOP']
 
 const badgeClassNames = [styles.badgeOne, styles.badgeTwo, styles.badgeThree]
 
-const socialLinks = [
-  { href: 'https://github.com/mehmetali-ozturk', label: 'GitHub', icon: GithubLogo },
-  { href: 'https://www.linkedin.com/in/mehmet-ali-ozturk-/', label: 'LinkedIn', icon: LinkedinLogo },
-]
+const socialIcons: Record<SocialLink['icon'], PhosphorIcon> = {
+  github: GithubLogo,
+  linkedin: LinkedinLogo,
+}
 
 const easing: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -46,8 +47,7 @@ function SocialIconLink({ href, label, icon: Icon }: SocialIconProps) {
       rel="noreferrer"
       aria-label={label}
     >
-      <Icon size={17} weight="fill" />
-      <span className={styles.srOnly}>{label}</span>
+      <Icon size={17} weight="fill" aria-hidden="true" />
     </a>
   )
 }
@@ -122,16 +122,16 @@ function HeroSection() {
             </div>
 
 
-            <motion.div
+            <motion.h1
               className={styles.roleStack}
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.82, delay: 0.36, ease: easing }}
             >
               {roleLines.map((roleLine) => (
-                <span key={roleLine}>{roleLine}</span>
+                <span key={roleLine}>{roleLine} </span>
               ))}
-            </motion.div>
+            </motion.h1>
 
             <motion.p
               className={styles.description}
@@ -173,7 +173,7 @@ function HeroSection() {
                 key={social.label}
                 href={social.href}
                 label={social.label}
-                icon={social.icon}
+                icon={socialIcons[social.icon]}
               />
             ))}
           </div>

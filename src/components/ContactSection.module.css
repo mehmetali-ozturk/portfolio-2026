@@ -1,32 +1,57 @@
 .section {
-  padding-block: clamp(4rem, 9vw, 6rem);
+  padding-block: var(--section-space);
   position: relative;
 }
 
-.head p {
-  margin-bottom: 0.58rem;
-  color: var(--pale-gold);
-  text-transform: uppercase;
-  font-size: 0.79rem;
-  letter-spacing: 0.22em;
+.layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
 }
 
-.head h2 {
-  max-width: 650px;
-  font-size: clamp(2rem, 5vw, 3.35rem);
-  line-height: 1.05;
-  color: rgba(26, 26, 26, 0.92);
-  font-style: italic;
+.directLinks {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  max-width: 420px;
+  border-top: 1px solid var(--line);
+}
+
+.directLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--charcoal);
+  text-decoration: none;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 260ms var(--ease-out-expo);
+}
+
+.directLinks a svg {
+  color: var(--pale-gold);
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.directLinks a:hover {
+  color: var(--pale-gold);
+}
+
+.directLinks a:hover svg {
+  transform: translate(3px, -3px);
 }
 
 .form {
-  margin-top: 1.8rem;
-  border-radius: 24px;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
-  max-width: 720px;
 }
 
 .row {
@@ -38,34 +63,49 @@
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(32, 48, 38, 0.72);
+  color: var(--text-muted);
 }
 
 .field input,
 .field textarea {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.95rem;
+  font-size: 1rem;
   letter-spacing: normal;
   text-transform: none;
   color: var(--charcoal);
   background: rgba(255, 255, 255, 0.55);
   border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
   resize: vertical;
   transition:
     border-color 320ms var(--ease-out-expo),
-    background-color 320ms var(--ease-out-expo);
+    background-color 320ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo);
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--line-strong);
 }
 
 .field input:focus,
 .field textarea:focus {
   outline: none;
   border-color: var(--pale-gold);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(15, 91, 73, 0.16);
+}
+
+/* Only flag fields after the user has interacted with them */
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.12);
 }
 
 .honeypot {
@@ -79,35 +119,6 @@
 
 .submitButton {
   align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid rgba(15, 91, 73, 0.76);
-  color: var(--pale-gold);
-  background: transparent;
-  padding: 0.72rem 1.6rem;
-  border-radius: 999px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    color 420ms var(--ease-out-expo),
-    background-color 420ms var(--ease-out-expo),
-    box-shadow 420ms var(--ease-out-expo),
-    opacity 420ms var(--ease-out-expo);
-}
-
-.submitButton:hover:not(:disabled) {
-  color: #081108;
-  background: var(--pale-gold);
-  box-shadow: 0 10px 30px rgba(15, 91, 73, 0.28);
-}
-
-.submitButton:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .toast {
@@ -117,7 +128,7 @@
   z-index: 60;
   max-width: 320px;
   padding: 0.9rem 1.2rem;
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   font-size: 0.86rem;
   line-height: 1.5;
   box-shadow: var(--shadow-soft);
@@ -140,5 +151,25 @@
 @media (min-width: 640px) {
   .row {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+}
+
+@media (max-width: 520px) {
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
+
+  .submitButton {
+    align-self: stretch;
   }
 }

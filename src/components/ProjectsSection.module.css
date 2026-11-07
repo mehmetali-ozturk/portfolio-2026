@@ -1,45 +1,35 @@
 .section {
-  padding-block: clamp(3rem, 8vw, 4.8rem);
-}
-
-.head p {
-  margin-bottom: 0.58rem;
-  color: var(--pale-gold);
-  text-transform: uppercase;
-  font-size: 0.79rem;
-  letter-spacing: 0.14em;
-}
-
-.head h2 {
-  max-width: 900px;
-  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
-  line-height: 1.05;
-  color: rgba(26, 26, 26, 0.92);
+  padding-block: var(--section-space);
 }
 
 .projectList {
-  margin-top: 1.05rem;
+  margin-top: 2rem;
   display: grid;
   gap: 0;
-  border-top: 1px solid #0F5B49;
+  border-top: 1px solid var(--pale-gold);
 }
 
 .projectRow {
   width: 100%;
-  padding: 28px 0;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(0.5rem, 1.6vw, 1.25rem);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1.5rem;
   text-decoration: none;
   color: var(--charcoal);
-  border-bottom: 1px solid #0F5B49;
+  border-bottom: 1px solid var(--pale-gold);
   transition: background-color 220ms var(--ease-out-expo);
   cursor: pointer;
 }
 
 .projectRow:hover,
 .activeRow {
-  background: rgba(15, 91, 73, 0.08);
+  background: rgba(15, 91, 73, 0.06);
+}
+
+.projectRow:focus-visible {
+  outline-offset: -2px;
 }
 
 .projectLeft h3 {
@@ -50,29 +40,36 @@
 
 .projectLeft span {
   display: inline-block;
-  margin-top: 0.48rem;
-  color: rgba(20, 25, 20, 0.48);
+  margin-top: 0.5rem;
+  color: var(--text-subtle);
   font-size: 0.78rem;
   letter-spacing: 0.08em;
 }
 
 .projectRight {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2rem);
   text-align: right;
 }
 
-.projectRight p {
-  margin: 0;
-  font-size: clamp(0.96rem, 1.8vw, 1.2rem);
-  font-weight: 600;
-  color: #0F5B49;
+.tagLine {
+  max-width: 60ch;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
 }
 
-.projectRight span {
-  margin-top: 0.46rem;
-  display: inline-block;
-  font-size: 0.68rem;
-  letter-spacing: 0.09em;
-  color: rgba(20, 25, 20, 0.58);
+.rowArrow {
+  flex-shrink: 0;
+  color: var(--pale-gold);
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.projectRow:hover .rowArrow,
+.projectRow:focus-visible .rowArrow {
+  transform: translate(3px, -3px);
 }
 
 .hoverBubble {
@@ -84,40 +81,18 @@
   max-width: min(320px, calc(100vw - 2rem));
   background: #0F5B49;
   color: #FBFBF8;
-  border-radius: 18px;
-  padding: 0.52rem 0.82rem;
-  font-size: 0.7rem;
-  line-height: 1.4;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.74rem;
+  line-height: 1.45;
   box-shadow: 0 10px 28px rgba(15, 91, 73, 0.24);
   will-change: transform;
 }
 
 .moreWrap {
-  margin-top: 1.3rem;
+  margin-top: 2rem;
   display: flex;
   justify-content: center;
-}
-
-.moreButton {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  color: var(--charcoal);
-  border: 1px solid rgba(15, 91, 73, 0.52);
-  border-radius: 999px;
-  padding: 0.7rem 1.3rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-size: 0.76rem;
-  background: rgba(255, 255, 255, 0.62);
-  transition:
-    box-shadow 320ms var(--ease-out-expo),
-    background-color 320ms var(--ease-out-expo);
-}
-
-.moreButton:hover {
-  background: rgba(15, 91, 73, 0.2);
-  box-shadow: 0 10px 24px rgba(15, 91, 73, 0.22);
 }
 
 @media (max-width: 920px) {
@@ -128,6 +103,8 @@
   }
 
   .projectRight {
+    width: 100%;
+    justify-content: space-between;
     text-align: left;
   }
 }

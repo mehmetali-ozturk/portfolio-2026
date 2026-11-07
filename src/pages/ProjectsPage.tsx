@@ -1,5 +1,7 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
+import { useLenis } from 'lenis/react'
 import { X, ArrowUpRight } from 'lucide-react'
 import Footer from '../components/Footer'
 import { allProjects, type FeaturedProject } from '../data/portfolioData'
@@ -32,10 +34,11 @@ function MagneticExternalBtn({ href, children, variant = 'github' }: MagneticBtn
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`${styles.detailBtn} ${variant === 'demo' ? styles.detailBtnDemo : ''}`}
+      className={`btn ${variant === 'demo' ? 'btn-primary' : 'btn-outline'}`}
     >
       {children}
-      <ArrowUpRight size={15} />
+      <ArrowUpRight size={15} aria-hidden="true" />
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )
 }
@@ -46,12 +49,12 @@ function ProjectsPage() {
   const overlayRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const lastTriggerRef = useRef<HTMLElement | null>(null)
+  const lenis = useLenis()
 
-  const openOverlay = useCallback((project: FeaturedProject, e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    lastTriggerRef.current = e.currentTarget
+  const openOverlay = useCallback((project: FeaturedProject, trigger: HTMLElement) => {
+    lastTriggerRef.current = trigger
     setClosing(false)
-    setOverlay({ project, originRect: rect })
+    setOverlay({ project, originRect: trigger.getBoundingClientRect() })
   }, [])
 
   const closeOverlay = useCallback(() => {
@@ -68,6 +71,8 @@ function ProjectsPage() {
 
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    // Lenis drives scrolling itself, so overflow alone does not lock the page behind the dialog
+    lenis?.stop()
     window.setTimeout(() => closeButtonRef.current?.focus(), 0)
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -99,9 +104,10 @@ function ProjectsPage() {
 
     return () => {
       document.body.style.overflow = previousOverflow
+      lenis?.start()
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [closeOverlay, overlay])
+  }, [closeOverlay, lenis, overlay])
 
   // Compute CSS custom properties for origin animation
   const originStyle = overlay
@@ -116,11 +122,11 @@ function ProjectsPage() {
   return (
     <>
       <section className={styles.page}>
-        <div className={styles.inner}>
-          <motion.header className={styles.head} {...fadeUp(0.05)}>
-            <p>My Projects</p>
-            <h1>Selected and extended case studies.</h1>
-            <p className={styles.subtext}>
+        <div className="section-shell">
+          <motion.header {...fadeUp(0.05)}>
+            <p className="section-eyebrow">My Projects</p>
+            <h1 className="page-title">Selected and extended case studies.</h1>
+            <p className="section-lede">
               Each project balances poetic visual tone with measurable product outcomes.
             </p>
           </motion.header>
@@ -133,16 +139,15 @@ function ProjectsPage() {
                 <motion.article
                   key={project.name}
                   className={`${styles.row} ${isOdd ? styles.rowOdd : styles.rowEven}`}
-                  onClick={(e) => openOverlay(project, e)}
+                  onClick={(event) => openOverlay(project, event.currentTarget)}
                   role="button"
                   tabIndex={0}
+                  aria-haspopup="dialog"
+                  aria-label={`${project.name}: view case study`}
                   onKeyDown={(event) => {
                     if (event.key !== 'Enter' && event.key !== ' ') return
                     event.preventDefault()
-                    const rect = event.currentTarget.getBoundingClientRect()
-                    lastTriggerRef.current = event.currentTarget
-                    setClosing(false)
-                    setOverlay({ project, originRect: rect })
+                    openOverlay(project, event.currentTarget)
                   }}
                   {...fadeUp(0.12 + index * 0.08)}
                 >
@@ -160,7 +165,9 @@ function ProjectsPage() {
                         <li key={tag}>{tag}</li>
                       ))}
                     </ul>
-                    <span className={styles.viewHint}>View case study →</span>
+                    <span className={styles.viewHint}>
+                      View case study <ArrowUpRight size={14} aria-hidden="true" />
+                    </span>
                   </div>
                 </motion.article>
               )
@@ -169,15 +176,16 @@ function ProjectsPage() {
         </div>
       </section>
 
-      {/* ── Expand overlay ── */}
-      {overlay && (
+      {/* ── Expand overlay (portaled so it sits above the navbar's stacking context) ── */}
+      {overlay && createPortal(
         <div
           ref={overlayRef}
           className={`${styles.overlay} ${closing ? styles.overlayClosing : styles.overlayOpen}`}
           style={originStyle}
           role="dialog"
           aria-modal="true"
-          aria-label={overlay.project.name}
+          aria-labelledby="project-dialog-title"
+          data-lenis-prevent
         >
           <button
             ref={closeButtonRef}
@@ -185,7 +193,7 @@ function ProjectsPage() {
             onClick={closeOverlay}
             aria-label="Close"
           >
-            <X size={20} />
+            <X size={20} aria-hidden="true" />
           </button>
           {/* Top accent band */}
           <div
@@ -201,7 +209,7 @@ function ProjectsPage() {
               </span>
             </div>
 
-            <h2 className={styles.overlayTitle}>{overlay.project.name}</h2>
+            <h2 id="project-dialog-title" className={styles.overlayTitle}>{overlay.project.name}</h2>
             <p className={styles.overlayDesc}>
               {overlay.project.detail?.description ?? overlay.project.summary}
             </p>
@@ -258,14 +266,17 @@ function ProjectsPage() {
               </MagneticExternalBtn>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
-      {overlay && (
+      {overlay && createPortal(
         <div
           className={`${styles.backdrop} ${closing ? styles.backdropClosing : styles.backdropOpen}`}
           onClick={closeOverlay}
-        />
+          aria-hidden="true"
+        />,
+        document.body
       )}
 
       <Footer />

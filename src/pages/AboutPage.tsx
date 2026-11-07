@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import {
@@ -61,10 +62,10 @@ function AboutPage() {
     <>
       <section className={styles.page}>
         <div className="section-shell">
-          <motion.header className={styles.head} {...fadeUp(0.05)}>
-            <p>About Me</p>
-            <h1>Frontend developer shaping polished, production-ready web experiences.</h1>
-            <p className={styles.lede}>
+          <motion.header {...fadeUp(0.05)}>
+            <p className="section-eyebrow">About Me</p>
+            <h1 className="page-title">Frontend developer shaping polished, production-ready web experiences.</h1>
+            <p className="section-lede">
               I combine design sensitivity with engineering discipline: building interfaces
               that feel sharp, adapt well, and hold up when real users, content, and markets
               start putting pressure on them.
@@ -119,8 +120,9 @@ function AboutPage() {
                 </ul>
               </section>
 
-              <Link ref={ctaRef} to="/projects" className={styles.cta}>
+              <Link ref={ctaRef} to="/projects" className={`btn btn-primary ${styles.cta}`}>
                 Explore Projects
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </motion.div>
 

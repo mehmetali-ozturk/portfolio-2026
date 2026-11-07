@@ -18,14 +18,14 @@ function AboutSection() {
       className={`${styles.aboutSection} blur-reveal ${isVisible ? 'is-visible' : ''}`}
     >
       <div className={`${styles.layout} section-shell`}>
-        <span className={styles.watermark}>ABOUT ME</span>
+        <span className={styles.watermark} aria-hidden="true">ABOUT ME</span>
 
         <div className={styles.copyColumn}>
           <p className={styles.summary}>{aboutSummary}</p>
 
-          <Link ref={learnRef} to="/about" className={styles.learnButton}>
-            About Me
-            <ArrowRight size={18} />
+          <Link ref={learnRef} to="/about" className={`btn btn-primary ${styles.learnButton}`}>
+            More About Me
+            <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

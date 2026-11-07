@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
@@ -22,9 +23,9 @@ function ProjectsSection() {
       className={`${styles.section} reveal-up ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="section-shell">
-        <header className={styles.head}>
-          <p>My Projects</p>
-          <h2>Selected works in a compact, production-ready format.</h2>
+        <header>
+          <p className="section-eyebrow">My Projects</p>
+          <h2 className="section-title">Selected works in a compact, production-ready format.</h2>
         </header>
 
         <div className={styles.projectList}>
@@ -50,8 +51,9 @@ function ProjectsSection() {
               </div>
 
               <div className={styles.projectRight}>
-                <p>UI/UX Design &amp; Development</p>
-                <span>{project.tags.join(' · ')}</span>
+                <span className={styles.tagLine}>{project.tags.join(' · ')}</span>
+                <ArrowUpRight className={styles.rowArrow} size={22} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </div>
             </a>
           ))}
@@ -62,7 +64,7 @@ function ProjectsSection() {
             <div
               className={styles.hoverBubble}
               style={{
-                transform: `translate(${pointerPosition.x + 14}px, ${pointerPosition.y + 14}px)`,
+                transform: `translate(${Math.min(pointerPosition.x + 14, window.innerWidth - 340)}px, ${pointerPosition.y + 14}px)`,
               }}
             >
               {activeProject.summary}
@@ -72,8 +74,9 @@ function ProjectsSection() {
           : null}
 
         <div className={styles.moreWrap}>
-          <Link ref={moreRef} to="/projects" className={styles.moreButton}>
+          <Link ref={moreRef} to="/projects" className="btn btn-outline">
             See All Projects
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

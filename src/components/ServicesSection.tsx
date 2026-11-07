@@ -19,9 +19,9 @@ function ServicesSection() {
       className={`${styles.section} reveal-up ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="section-shell">
-        <header className={styles.head}>
-          <p>What I Do</p>
-          <h2>Design-minded development for polished web experiences.</h2>
+        <header>
+          <p className="section-eyebrow">What I Do</p>
+          <h2 className="section-title">Design-minded development for polished web experiences.</h2>
         </header>
 
         <div className={styles.cardGrid}>

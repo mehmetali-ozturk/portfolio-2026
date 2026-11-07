@@ -96,6 +96,7 @@ function TechStackSection() {
   const hoveredIdRef = useRef<string | null>(null)
   const isSortedRef = useRef(false)
   const isShakingRef = useRef(false)
+  const isOnScreenRef = useRef(false)
   const shakeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const [nodes, setNodes] = useState<TechNode[]>([])
@@ -131,10 +132,16 @@ function TechStackSection() {
     const resizeObserver = new ResizeObserver(() => syncBounds())
     resizeObserver.observe(cluster)
 
+    // Skip the simulation (and its per-frame re-render) while the cluster is off screen
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isOnScreenRef.current = entry.isIntersecting
+    })
+    visibilityObserver.observe(cluster)
+
     const loop = () => {
       const { width, height } = boundsRef.current
 
-      if (width > 0 && height > 0 && nodesRef.current.length > 0 && !isSortedRef.current) {
+      if (width > 0 && height > 0 && nodesRef.current.length > 0 && !isSortedRef.current && isOnScreenRef.current) {
         const activeNodes = nodesRef.current.map((node) => ({ ...node }))
 
         for (const node of activeNodes) {
@@ -178,6 +185,7 @@ function TechStackSection() {
     return () => {
       cancelAnimationFrame(frameRef.current)
       resizeObserver.disconnect()
+      visibilityObserver.disconnect()
     }
   }, [])
 
@@ -227,9 +235,9 @@ function TechStackSection() {
       className={`${styles.section} reveal-up ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="section-shell">
-        <header className={styles.head}>
-          <p>Technologies I Use</p>
-          <h2>Tools orbiting every product I build.</h2>
+        <header>
+          <p className="section-eyebrow">Technologies I Use</p>
+          <h2 className="section-title">Tools orbiting every product I build.</h2>
         </header>
 
         {/* Controls */}

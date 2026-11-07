@@ -2,7 +2,9 @@ import {
   GithubLogo,
   LinkedinLogo,
 } from '@phosphor-icons/react'
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import { Link, NavLink } from 'react-router-dom'
+import { resumeHref, socialLinks, type SocialLink } from '../data/portfolioData'
 import styles from './Footer.module.css'
 
 const navLinks = [
@@ -11,10 +13,10 @@ const navLinks = [
   { to: '/about', label: 'About Me' },
 ]
 
-const socialLinks = [
-  { href: 'https://github.com/mehmetali-ozturk', label: 'GitHub', icon: GithubLogo },
-  { href: 'https://www.linkedin.com/in/mehmet-ali-ozturk-/', label: 'LinkedIn', icon: LinkedinLogo },
-]
+const socialIcons: Record<SocialLink['icon'], PhosphorIcon> = {
+  github: GithubLogo,
+  linkedin: LinkedinLogo,
+}
 
 function Footer() {
   return (
@@ -40,11 +42,12 @@ function Footer() {
           ))}
           <a
             className={styles.navLink}
-            href="/resume/cv.pdf"
+            href={resumeHref}
             target="_blank"
             rel="noreferrer"
           >
             Resume
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <Link to="/#contact" className={styles.navLink}>
             Contact
@@ -53,18 +56,23 @@ function Footer() {
 
         {/* Right: social links */}
         <div className={styles.rightCol}>
-          {socialLinks.map(({ href, label, icon: Icon }) => (
-            <a
-              key={label}
-              className={styles.socialLink}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Icon size={16} weight="fill" />
-              {label}
-            </a>
-          ))}
+          {socialLinks.map(({ href, label, icon }) => {
+            const Icon = socialIcons[icon]
+
+            return (
+              <a
+                key={label}
+                className={styles.socialLink}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon size={16} weight="fill" aria-hidden="true" />
+                {label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )
+          })}
         </div>
       </div>
 

@@ -10,6 +10,9 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
+  /* Fade the blurred blobs out so the section edge does not show a hard seam */
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
 }
 
 .blob {
@@ -176,6 +179,7 @@
   margin-top: 0.5rem;
   display: grid;
   gap: 0;
+  letter-spacing: 0;
 }
 
 .roleStack span {
@@ -272,8 +276,8 @@
 }
 
 .socialIcon {
-  width: 2.15rem;
-  height: 2.15rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -313,18 +317,9 @@
   transition: width 320ms var(--ease-out-expo);
 }
 
-.emailLink:hover::after {
+.emailLink:hover::after,
+.emailLink:focus-visible::after {
   width: 100%;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
 }
 
 @media (max-width: 960px) {
