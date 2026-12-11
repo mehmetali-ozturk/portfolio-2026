@@ -6,6 +6,7 @@ import 'lenis/dist/lenis.css'
 import styles from './App.module.css'
 import IntroOverlay from './components/IntroOverlay'
 import Navbar from './components/Navbar'
+import { useSeo } from './hooks/useSeo'
 import AboutPage from './pages/AboutPage'
 import HomePage from './pages/HomePage'
 import ProjectsPage from './pages/ProjectsPage'
@@ -41,6 +42,8 @@ function ScrollToTop() {
 }
 
 function App() {
+  useSeo(useLocation().pathname)
+
   const [isIntroComplete, setIsIntroComplete] = useState(() => {
     if (typeof window === 'undefined') return false
 
